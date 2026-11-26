@@ -4,9 +4,9 @@
      que vuelven a desenfocarse en ~1 s. Anillo con punto como cursor, solo dentro de la portada.
    - Todo se dibuja en <canvas>. Con "reducir movimiento" no hay zoom, ni cuadros, ni anillo.
 
-   CÓMO APAGAR EL EFECTO (queda la presentación con zoom, sin desenfoque ni anillo):
-     · en index.html: <section id="inicio" class="hero" data-fx="off">
-     · o, para probar, agregue ?fx=off a la dirección (y ?fx=on para forzarlo).
+   Por defecto el efecto va apagado (data-fx="off" en index.html): fotos nítidas con zoom, sin desenfoque ni anillo.
+     · Encenderlo: data-fx="on", o ?fx=on en la dirección.
+     · Apagarlo: data-fx="off", o ?fx=off.
    Para apagar también el zoom y el fundido: ?fx=static. */
 (() => {
   const hero = document.getElementById("inicio");

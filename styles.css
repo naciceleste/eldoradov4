@@ -370,9 +370,11 @@ body.is-night .step { color: var(--navy); }
 .hero-shade {
   position: absolute;
   inset: 0;
+  /* Veladura breve: solo lo necesario para leer el texto a la izquierda
+     y asentar las tarjetas abajo. La foto queda nítida a la derecha. */
   background:
-    linear-gradient(90deg, rgba(43, 34, 64, .78) 0%, rgba(43, 34, 64, .48) 46%, rgba(43, 34, 64, .18) 78%),
-    linear-gradient(180deg, rgba(43, 34, 64, .28) 0%, transparent 28%, rgba(43, 34, 64, .55) 100%);
+    linear-gradient(90deg, rgba(43, 34, 64, .42) 0%, rgba(43, 34, 64, .16) 36%, rgba(43, 34, 64, .04) 54%, transparent 68%),
+    linear-gradient(180deg, rgba(43, 34, 64, .16) 0%, transparent 20%, transparent 64%, rgba(43, 34, 64, .28) 100%);
   pointer-events: none;
 }
 /* Cursor de anillo: solo dentro de la portada, solo con mouse. El cursor normal vuelve sobre enlaces y tarjetas. */
@@ -409,7 +411,22 @@ body.is-night .step { color: var(--navy); }
   padding: 0 24px clamp(40px, 7vh, 72px);
   color: #fff;
 }
-.hero-copy { max-width: 900px; color: #fff; }
+.hero-copy { position: relative; z-index: 1; max-width: 900px; color: #fff; }
+.hero-text { position: relative; }
+/* Halo solo detrás del título y la bajada, para el contraste AA sin oscurecer toda la foto. */
+.hero-text::before {
+  content: "";
+  position: absolute;
+  inset: -40px -80px -44px -60px;
+  background: radial-gradient(ellipse 105% 100% at 28% 46%,
+    rgba(43, 34, 64, .82) 0%,
+    rgba(43, 34, 64, .62) 40%,
+    rgba(43, 34, 64, .22) 70%,
+    transparent 100%);
+  filter: blur(22px);
+  z-index: -1;
+  pointer-events: none;
+}
 .hero-copy h1 {
   margin: 0;
   font-family: var(--f-display);
@@ -418,7 +435,7 @@ body.is-night .step { color: var(--navy); }
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: #fff;
-  text-shadow: 0 2px 24px rgba(43, 34, 64, .35);
+  text-shadow: 0 2px 18px rgba(43, 34, 64, .55), 0 1px 2px rgba(43, 34, 64, .4);
   text-wrap: pretty;
   text-wrap: balance;
 }
@@ -436,7 +453,7 @@ body.is-night .step { color: var(--navy); }
   font-size: clamp(1.05rem, 1.8vw, 1.22rem);
   line-height: 1.5;
   color: color-mix(in srgb, #fff 88%, var(--crema));
-  text-shadow: 0 1px 12px rgba(43, 34, 64, .4);
+  text-shadow: 0 1px 14px rgba(43, 34, 64, .55), 0 1px 2px rgba(43, 34, 64, .35);
 }
 .hero-actions {
   display: flex;
@@ -1307,6 +1324,15 @@ body.is-night .section--night { color: var(--crema); }
   }
   .nav-burger { display: grid; color: inherit; }
   .hero-inner { padding: 0 20px calc(52px + env(safe-area-inset-bottom, 0px)); }
+  .hero-text::before {
+    inset: -18px -20px -22px -20px;
+    background: linear-gradient(180deg,
+      rgba(43, 34, 64, .20) 0%,
+      rgba(43, 34, 64, .66) 18%,
+      rgba(43, 34, 64, .76) 100%);
+    filter: blur(16px);
+    border-radius: 28px;
+  }
   .hero-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .hero-card:nth-child(even) .hero-panel { left: auto; right: 0; }
   .hero-card:nth-child(odd) .hero-panel { left: 0; right: auto; }

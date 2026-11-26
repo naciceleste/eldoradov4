@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261126a" />
+  <link rel="stylesheet" href="styles.css?v=20261126b" />
 </head>
 <body class="is-night">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -91,11 +91,11 @@
   </header>
 
   <main id="contenido">
-    <section id="inicio" class="hero" data-fx="on" aria-label="Portada">
-      <!-- Portada: presentación de 4 fotos con zoom lento (Ken Burns).
-           Fotos provisionales en assets/hero/ (fachada, pagos, sacos, entrada): reemplace cada trío .webp/.jpg por una foto nueva.
-           Efecto de desenfoque con cuadros que se revelan: data-fx="on" aquí abajo; ponga data-fx="off" para apagarlo
-           (o pruebe ?fx=off en la dirección). Ver README. -->
+    <section id="inicio" class="hero" data-fx="off" aria-label="Portada">
+      <!-- Portada: presentación de 4 fotos nítidas con zoom lento (Ken Burns).
+           Fotos provisionales en assets/hero/ (fachada, pagos, sacos, entrada): reemplace cada par .webp/.jpg por una foto nueva.
+           El desenfoque con cuadros y el anillo van apagados (data-fx="off").
+           Para probarlos: data-fx="on", o ?fx=on en la dirección. ?fx=static apaga también el zoom. Ver README. -->
       <div class="hero-bg">
         <div class="hero-slides">
         <figure class="hero-slide is-on" data-px="52" data-py="40" data-ox="50" data-oy="42" data-panx="-0.6" data-pany="0.2">
@@ -131,8 +131,10 @@
       <div class="hero-dot" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <h1>Todo para su mascota y sus<br class="hero-br" /> pagos de servicios, en el<br class="hero-br" /> corazón de <span class="accent">Venecia</span>.</h1>
-          <p class="hero-lead">Alimento, accesorios y los pagos del día a día, en un solo mostrador. Llevamos veinte años en Venecia de San Carlos; pase o escríbanos, con gusto le atendemos.</p>
+          <div class="hero-text">
+            <h1>Todo para su mascota y sus<br class="hero-br" /> pagos de servicios, en el<br class="hero-br" /> corazón de <span class="accent">Venecia</span>.</h1>
+            <p class="hero-lead">Alimento, accesorios y los pagos del día a día, en un solo mostrador. Llevamos veinte años en Venecia de San Carlos; pase o escríbanos, con gusto le atendemos.</p>
+          </div>
           <div class="hero-actions">
             <a class="btn-wa" href="https://wa.me/50685660110" target="_blank" rel="noopener">Consultar por WhatsApp</a>
             <a class="btn-hero-alt" href="catalogo/">Ver Catálogo</a>
@@ -532,9 +534,9 @@
     <p>Distribuidora El Dorado · Venecia de San Carlos</p>
   </footer>
 
-  <script src="script.js?v=20261126a"></script>
+  <script src="script.js?v=20261126b"></script>
   <script src="cielo.js"></script>
-  <script src="hero.js?v=20261126a"></script>
-  <script src="mascota.js?v=20261126a"></script>
+  <script src="hero.js?v=20261126b"></script>
+  <script src="mascota.js?v=20261126b"></script>
 </body>
 </html>
