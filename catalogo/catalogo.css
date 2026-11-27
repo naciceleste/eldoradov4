@@ -167,3 +167,77 @@
   .catalog { padding-left: 16px; padding-right: 16px; }
   .catalog-grid { grid-template-columns: 1fr; }
 }
+/* v4: tabla nutricional */
+.product-ficha summary {
+  list-style: none;
+  cursor: pointer;
+  color: color-mix(in srgb, #fff 70%, var(--naranja));
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.product-ficha summary::-webkit-details-marker { display: none; }
+.product-ficha summary::after {
+  content: " ▾";
+  font-weight: 400;
+  opacity: .7;
+}
+.product-ficha[open] summary::after { content: " ▴"; }
+.product-ficha summary:hover,
+.product-ficha summary:focus-visible { color: var(--naranja); outline: none; }
+.ficha-tabla-wrap { margin-top: 0.6rem; }
+.ficha-caption {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--crema) 78%, transparent);
+}
+.ficha-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.84rem;
+  color: #f4f1ea;
+}
+.ficha-tabla th,
+.ficha-tabla td {
+  padding: 0.38rem 0.4rem;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, var(--crema) 16%, transparent);
+}
+.ficha-tabla thead th {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--naranja);
+  font-weight: 600;
+  border-bottom: 1px solid color-mix(in srgb, var(--naranja) 50%, transparent);
+}
+.ficha-tabla thead th:nth-child(2),
+.ficha-tabla thead th:nth-child(3),
+.ficha-tabla td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  width: 22%;
+}
+.ficha-tabla tbody th {
+  font-weight: 500;
+  text-align: left;
+  color: color-mix(in srgb, #fff 92%, transparent);
+  width: 56%;
+}
+.ficha-tabla tbody tr:last-child th,
+.ficha-tabla tbody tr:last-child td { border-bottom: 0; }
+.ficha-fuente,
+.ficha-pendiente {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--crema) 72%, transparent);
+}
+.ficha-pendiente { font-style: italic; }
+@media (max-width: 600px) {
+  .ficha-tabla { font-size: 0.8rem; }
+  .ficha-tabla th, .ficha-tabla td { padding: 0.34rem 0.28rem; }
+}
