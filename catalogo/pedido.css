@@ -25,22 +25,36 @@
   text-transform: uppercase;
   color: color-mix(in srgb, var(--crema) 80%, transparent);
 }
+/* v4: presentaciones */
+/* Fondo crema y texto navy en el select y en las option, para que el menú nativo se lea. */
 .pedido-pres-sel {
   appearance: none;
   width: 100%;
   padding: 0.55rem 2rem 0.55rem 0.75rem;
   border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--crema) 28%, transparent);
-  background: color-mix(in srgb, #fff 8%, transparent)
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='%23F7EDD9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>")
-    no-repeat right 0.7rem center / 10px;
-  color: var(--crema);
+  border: 1px solid color-mix(in srgb, var(--navy) 22%, var(--crema));
+  color: #2B2240;
+  background-color: #F7EDD9;
+  color-scheme: light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='%232B2240' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 10px;
   font: inherit;
   font-size: 0.95rem;
   text-transform: none;
   letter-spacing: 0;
   font-weight: 500;
   cursor: pointer;
+}
+.pedido-pres-sel option {
+  color: #2B2240;
+  background-color: #F7EDD9;
+}
+.pedido-pres-sel option:checked,
+.pedido-pres-sel option:hover {
+  color: #2B2240;
+  background-color: #F69B21;
 }
 .pedido-pres-sel:focus-visible {
   outline: 2px solid var(--naranja);
