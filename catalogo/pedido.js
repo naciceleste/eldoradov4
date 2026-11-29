@@ -36,6 +36,39 @@
     return seen;
   };
 
+  /* v4: precio por presentacion */
+  /* Instantánea al cargar, tomada de cada ficha (precio de la hoja).
+     Así, al cambiar el selector no se pierde el monto original de otra talla. */
+  const porPresentacion = {};
+  $$(".product-card").forEach((card) => {
+    const nombre = $("h2", card)?.textContent.trim();
+    const pres = $(".product-pres", card)?.textContent.trim();
+    if (!nombre || !pres) return;
+    const priceEl = $(".product-price", card);
+    const wa = $("a.btn-wa", card);
+    porPresentacion[nombre] ??= {};
+    porPresentacion[nombre][pres] = {
+      precio: priceEl ? priceEl.textContent.trim() : "",
+      consult: !!(priceEl && priceEl.classList.contains("is-consult")),
+      waHref: wa ? wa.getAttribute("href") : "",
+    };
+  });
+
+  const applyPresentacion = (card, pres) => {
+    const nombre = $("h2", card)?.textContent.trim();
+    const data = nombre && porPresentacion[nombre] && porPresentacion[nombre][pres];
+    if (!data) return;
+    const priceEl = $(".product-price", card);
+    if (priceEl && data.precio) {
+      priceEl.textContent = data.precio;
+      priceEl.classList.toggle("is-consult", data.consult);
+    }
+    const presEl = $(".product-pres", card);
+    if (presEl) presEl.textContent = pres;
+    const wa = $("a.btn-wa", card);
+    if (wa && data.waHref) wa.setAttribute("href", data.waHref);
+  };
+
   let items = load();
   let toastTimer = 0;
   let lastFocus = null;
@@ -191,6 +224,7 @@
           sel.append(opt);
         });
         wrap.hidden = false;
+        sel.addEventListener("change", () => applyPresentacion(card, sel.value));
       }
     });
   };
